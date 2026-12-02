@@ -12,28 +12,34 @@ use Illuminate\Support\Facades\Log;
 
 class UserController extends Controller
 {  
-    // 1. 用户列表（支持用户名/邮箱/ID 搜索、角色筛选、排序、分页）
-    public function index(Request $request){
-        $query = User::query();
+    // 1. 用户列表（支持用户名/邮箱搜索、角色筛选、排序、分页）
+    public function index(Request $request)
+    {
         Log::info('用户列表查询参数', ['request' => $request]);
-        if($request->filled('name')){
-           $query->where('name', 'like', '%' . trim($request->query('name')) . '%');
-        };
-        if($request->filled('email')){
-           $query->where('email', 'like', '%' . trim($request->query('email')) . '%');
-        };
-        if($request->filled('role')){
-           $query->where('role', $request->query('role'));
-        };
 
         // 白名单排序
         $sortBy = in_array($request->query('sort_by'), ['id', 'email', 'created_at'], true)
             ? $request->query('sort_by')
             : 'id';
         $sortOrder = $request->query('sort_order') === 'asc' ? 'asc' : 'desc';
-        $query->orderBy($sortBy, $sortOrder);
-        $perPage = min(max((int) $request->query('per_page', 10), 1), 100);
-        return response()->json($query->paginate($perPage));
+              $perPage = min(max((int) $request->query('per_page', 10), 1), 100);
+
+        $users = User::query()
+            ->when($request->filled('name'), function ($q) use ($request) {
+                $name = trim($request->query('name'));
+                $q->where('name', 'like', "%{$name}%");
+            })
+            ->when($request->filled('email'), function ($q) use ($request) {
+                $email = trim($request->query('email'));
+                $q->where('email', 'like', "%{$email}%");
+            }) 
+            ->when($request->filled('role'), function ($q) use ($request) {
+                $q->where('role', $request->query('role'));
+            })
+            ->orderBy($sortBy, $sortOrder)
+            ->paginate($perPage);
+
+        return response()->json($users);
     }
 
     // 2.创建用户
