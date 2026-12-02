@@ -103,6 +103,149 @@
   background: #fff4f4;
 }
 
+.topic-replies {
+  padding: 26px 30px;
+}
+
+.topic-reply-form {
+  padding-bottom: 26px;
+  border-bottom: 1px solid #edf1ef;
+}
+
+.topic-reply-heading,
+.topic-reply-list-heading,
+.topic-reply-form-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topic-reply-heading h2,
+.topic-reply-list-heading h2 {
+  margin: 0;
+  color: #2d4138;
+  font-size: 19px;
+  font-weight: 650;
+}
+
+.topic-reply-eyebrow {
+  margin: 0 0 5px;
+  color: #72847a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.topic-reply-input {
+  min-height: 130px;
+  margin-top: 16px;
+  padding: 13px 15px;
+  border-color: #dce6e0;
+  border-radius: 9px;
+  line-height: 1.7;
+  resize: vertical;
+}
+
+.topic-reply-input:focus {
+  border-color: #6caf9f;
+  box-shadow: 0 0 0 3px rgb(39 135 119 / 12%);
+}
+
+.topic-reply-form-footer {
+  margin-top: 13px;
+}
+
+.topic-reply-form-footer > span,
+.topic-reply-list-heading > span,
+.topic-reply-meta time {
+  color: #77857e;
+  font-size: 13px;
+}
+
+.topic-reply-login,
+.topic-reply-empty {
+  margin: 16px 0 0;
+  color: #687c70;
+  font-size: 14px;
+}
+
+.topic-reply-list {
+  padding-top: 24px;
+}
+
+.topic-reply-list-heading {
+  justify-content: flex-start;
+  margin-bottom: 6px;
+}
+
+.topic-reply-list-heading > span {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #f1f6f3;
+}
+
+.topic-reply-item {
+  display: flex;
+  gap: 14px;
+  padding: 20px 0;
+  border-bottom: 1px solid #edf1ef;
+  scroll-margin-top: 24px;
+}
+
+.topic-reply-avatar {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #dce6e0;
+  border-radius: 50%;
+  color: #397765;
+  background: #f1f6f3;
+  font-size: 17px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.topic-reply-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.topic-reply-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.topic-reply-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 12px;
+}
+
+.topic-reply-meta a {
+  color: #365a4c;
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.topic-reply-content {
+  margin-top: 8px;
+  color: #46574e;
+  font-size: 14px;
+  line-height: 1.8;
+  overflow-wrap: anywhere;
+}
+
+.topic-reply-pagination {
+  padding-top: 18px;
+}
+
 .topic-back {
   justify-self: start;
   color: #687c70;
@@ -806,6 +949,15 @@
   .topic-information,
   .topic-editor {
     padding: 22px 19px;
+  }
+
+  .topic-replies {
+    padding: 20px 18px;
+  }
+
+  .topic-reply-form-footer {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .topic-form-grid,

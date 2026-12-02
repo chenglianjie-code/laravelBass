@@ -11,6 +11,7 @@ use App\Http\Controllers\Auth\VerificationController;
 use App\Http\Controllers\UsersController;
 use App\Http\Controllers\TopicsController;
 use App\Http\Controllers\CategoriesController;
+use App\Http\Controllers\RepliesController;
 
 /*
 |--------------------------------------------------------------------------
@@ -64,4 +65,4 @@ Route::resource('topics', TopicsController::class, ['only' => ['index', 'show', 
 Route::resource('categories', CategoriesController::class, ['only' => ['show']]);
 
 
-Route::resource('replies', 'RepliesController', ['only' => ['index', 'show', 'create', 'store', 'update', 'edit', 'destroy']]);
+Route::post('replies', [RepliesController::class, 'store'])->name('replies.store')->middleware('auth');

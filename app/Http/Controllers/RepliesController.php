@@ -3,58 +3,34 @@
 namespace App\Http\Controllers;
 
 use App\Models\Reply;
-use Illuminate\Http\Request;
-use App\Http\Controllers\Controller;
+use App\Models\Topic;
 use App\Http\Requests\ReplyRequest;
+use Illuminate\Support\Facades\DB;
 
 class RepliesController extends Controller
 {
-    public function __construct()
+    public function store(ReplyRequest $request)
     {
-        $this->middleware('auth', ['except' => ['index', 'show']]);
+        $validated = $request->validated();
+        $user = $request->user();
+
+        $topic = Topic::findOrFail($validated['topic_id']);
+
+        $reply = DB::transaction(function () use ($topic, $validated, $user) {
+            $reply = new Reply(['content' => $validated['content']]);
+            $reply->user()->associate($user);
+            $topic->replies()->save($reply);
+
+            $topic->increment('reply_count');
+            $topic->last_reply_user_id = $user->id;
+            $topic->save();
+
+            return $reply;
+        });
+
+        return redirect()
+            ->route('topics.show', $topic)
+            ->with('message', '回复发表成功！')
+            ->withFragment('reply' . $reply->id);
     }
-
-	public function index()
-	{
-		$replies = Reply::paginate();
-		return view('replies.index', compact('replies'));
-	}
-
-    public function show(Reply $reply)
-    {
-        return view('replies.show', compact('reply'));
-    }
-
-	public function create(Reply $reply)
-	{
-		return view('replies.create_and_edit', compact('reply'));
-	}
-
-	public function store(ReplyRequest $request)
-	{
-		$reply = Reply::create($request->all());
-		return redirect()->route('replies.show', $reply->id)->with('message', 'Created successfully.');
-	}
-
-	public function edit(Reply $reply)
-	{
-        $this->authorize('update', $reply);
-		return view('replies.create_and_edit', compact('reply'));
-	}
-
-	public function update(ReplyRequest $request, Reply $reply)
-	{
-		$this->authorize('update', $reply);
-		$reply->update($request->all());
-
-		return redirect()->route('replies.show', $reply->id)->with('message', 'Updated successfully.');
-	}
-
-	public function destroy(Reply $reply)
-	{
-		$this->authorize('destroy', $reply);
-		$reply->delete();
-
-		return redirect()->route('replies.index')->with('message', 'Deleted successfully.');
-	}
 }

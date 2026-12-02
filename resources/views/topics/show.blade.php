@@ -62,5 +62,13 @@
         <div class="topic-data-wide"><dt>摘要</dt><dd class="topic-data-excerpt">{{ $topic->excerpt ?: '暂无摘要' }}</dd></div>
       </dl>
     </section>
+    <section class="topic-card topic-replies" aria-label="帖子回复">
+      @include('topics._reply_box', [
+          'topic' => $topic,
+      ])
+      @include('topics._reply_list', [
+          'replies' => $topic->replies()->with('user')->latest()->paginate(10),
+      ])
+    </section>
   </main>
 @endsection
