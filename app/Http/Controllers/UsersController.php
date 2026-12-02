@@ -15,8 +15,20 @@ class UsersController extends Controller
     );
       }
      
-    public function show(User $user){
-        return view('users.show',compact('user'));
+    public function show(Request $request, User $user){
+        if ($request->query('tab') === 'replies') {
+            $replies = $user->replies()
+                ->with('topic')
+                ->recent()
+                ->paginate(5)
+                ->withQueryString();
+
+            return view('users.show', compact('user', 'replies'));
+        }
+
+        $topics = $user->topics()->recent()->paginate(5);
+
+        return view('users.show', compact('user', 'topics'));
     }
     public function edit(User $user)
     {
@@ -27,15 +39,32 @@ class UsersController extends Controller
      public function update(UserRequest $request, User $user,ImageUploadHandler $uploader)
     {
         $this->authorize('update', $user);
-        //   dd($request->avatar);
-        $data = $request->all();
-         if ($request->avatar) {
+        $data = $request->validated();
+        $emailChanged = strcasecmp($user->email, $data['email']) !== 0;
+
+        if ($request->hasFile('avatar')) {
             $result = $uploader->save($request->avatar, 'avatars', $user->id);
             if ($result) {
                 $data['avatar'] = $result['path'];
             }
         }
-        $user->update($data);
+
+        $user->fill($data);
+
+        if ($emailChanged) {
+            $user->email_verified_at = null;
+        }
+
+        $user->save();
+
+        if ($emailChanged) {
+            $user->sendEmailVerificationNotification();
+
+            return redirect()
+                ->route('verification.notice')
+                ->with('success', '邮箱已更新，验证邮件已发送，请完成验证。');
+        }
+
         return redirect()->route('users.show', $user->id)->with('success', '个人资料更新成功！');
     }
 }

@@ -51,11 +51,14 @@ class RegisterController extends Controller
     protected function validator(array $data)
     {
         return Validator::make($data, [
-            'name' => ['required', 'string', 'max:255'],
+            'name' => ['required', 'string', 'between:3,25', 'regex:/^[A-Za-z0-9_-]+$/', 'unique:users,name'],
             'email' => ['required', 'string', 'email', 'max:255', 'unique:users'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
             'captcha' => ['required', 'captcha'],
         ],[
+            'name.between' => '用户名必须介于 3 - 25 个字符之间。',
+            'name.regex' => '用户名只支持英文、数字、横杠和下划线。',
+            'name.unique' => '用户名已被占用，请重新填写。',
             'captcha.required' => '验证码不能为空',
             'captcha.captcha' => '请输入正确的验证码',
         ]);

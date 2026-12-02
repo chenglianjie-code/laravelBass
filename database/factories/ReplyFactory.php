@@ -3,6 +3,8 @@
 namespace Database\Factories;
 
 use App\Models\Reply;
+use App\Models\Topic;
+use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class ReplyFactory extends Factory
@@ -14,8 +16,8 @@ class ReplyFactory extends Factory
         return [
            
             'content' => $this->faker->sentence(),
-            'topic_id' => rand(1, 100),
-            'user_id' => rand(1, 10),
+            'topic_id' => Topic::factory(),
+            'user_id' => User::factory(),
         
             // $this->faker->name,
         ];

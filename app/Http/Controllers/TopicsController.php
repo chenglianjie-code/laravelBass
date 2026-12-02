@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\TopicRequest;
 use App\Models\Category;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class TopicsController extends Controller
 {
@@ -35,6 +36,8 @@ class TopicsController extends Controller
 
     public function show(Topic $topic)
     {
+        $topic->increment('view_count');
+
         return view('topics.show', compact('topic'));
     }
 
@@ -71,7 +74,12 @@ class TopicsController extends Controller
 	public function destroy(Topic $topic)
 	{
 		$this->authorize('destroy', $topic);
-		$topic->delete();
+
+        DB::transaction(function () use ($topic) {
+            $topic->replies()->delete();
+            $topic->delete();
+        });
+
 		return redirect()->route('topics.index')->with('message', '删除成功');
 	}
 }

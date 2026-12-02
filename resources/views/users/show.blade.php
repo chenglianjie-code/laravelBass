@@ -9,15 +9,18 @@
 @section('content')
   <main class="profile-page">
     <section class="profile-card profile-header" aria-label="用户信息">
-      @if ($user->avatar_url)
-        <img class="profile-avatar-image" src="{{ $user->avatar_url }}" alt="{{ $user->name }} 的头像">
-      @else
-        <div class="profile-avatar" aria-hidden="true">{{ mb_substr($user->name, 0, 1) }}</div>
-      @endif
+      <div class="profile-avatar-wrap" aria-hidden="true">
+        <div class="profile-avatar">{{ mb_substr($user->name, 0, 1) }}</div>
+        @if ($user->avatar_url)
+          <img class="profile-avatar-image" src="{{ $user->avatar_url }}" alt="" onerror="this.remove()">
+        @endif
+      </div>
       <div class="profile-heading">
         <p class="profile-eyebrow">LARABBS · 个人主页</p>
         <h1>{{ $user->name }}</h1>
-        <p class="profile-email">{{ $user->email }}</p>
+        @can('update', $user)
+          <p class="profile-email">{{ $user->email }}</p>
+        @endcan
       </div>
     </section>
 
@@ -56,9 +59,9 @@
         </nav>
 
         @if ($showReplies)
-          <p class="profile-activity-empty">回复功能暂未开放。</p>
+          @include('users._replies', ['replies' => $replies])
         @else
-          @include('users._topics', ['topics' => $user->topics()->recent()->paginate(5)])
+          @include('users._topics', ['topics' => $topics])
         @endif
       </section>
     </div>

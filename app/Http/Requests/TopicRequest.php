@@ -18,7 +18,7 @@ class TopicRequest extends Request
                     // UPDATE ROLES
                     'title'       => 'required|min:2',
                     'body'        => 'required|min:3',
-                    'category_id' => 'required|numeric',
+                    'category_id' => 'required|integer|exists:categories,id',
                 ];
             }
             case 'GET':

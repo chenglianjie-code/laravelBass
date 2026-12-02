@@ -1,28 +1,29 @@
-@if (count($replies))
-
-  <ul class="list-group mt-4 border-0">
+@if ($replies->isNotEmpty())
+  <ul class="profile-reply-list">
     @foreach ($replies as $reply)
-      <li class="list-group-item pl-2 pr-2 border-right-0 border-left-0 @if($loop->first) border-top-0 @endif">
-        <a class="text-decoration-none" href="{{ $reply->topic->link(['#reply' . $reply->id]) }}">
-          {{ $reply->topic->title }}
-        </a>
+      <li class="profile-reply-row">
+        @if ($reply->topic)
+          <a
+            class="profile-reply-topic"
+            href="{{ route('topics.show', $reply->topic_id) }}#reply{{ $reply->id }}"
+          >{{ $reply->topic->title }}</a>
+        @else
+          <span class="profile-reply-topic profile-reply-topic-unavailable">原话题已不存在</span>
+        @endif
 
-        <div class="reply-content text-secondary mt-2 mb-2">
-          {!! $reply->content !!}
-        </div>
-
-        <div class="text-secondary" style="font-size:0.9em;">
-          <i class="far fa-clock"></i> 回复于 {{ $reply->created_at->diffForHumans() }}
-        </div>
+        <p class="profile-reply-content">{!! nl2br(e($reply->content)) !!}</p>
+        <time class="profile-reply-meta" datetime="{{ $reply->created_at->toIso8601String() }}">
+          回复于 {{ $reply->created_at->diffForHumans() }}
+        </time>
       </li>
     @endforeach
   </ul>
 
+  @if ($replies->hasPages())
+    <div class="profile-activity-pagination">
+      {{ $replies->onEachSide(1)->links('pagination::default') }}
+    </div>
+  @endif
 @else
-  <div class="empty-block">暂无数据 ~_~ </div>
+  <p class="profile-activity-empty">暂时还没有回复。</p>
 @endif
-
-{{-- 分页 --}}
-<div class="mt-4 pt-1">
-  {!! $replies->appends(Request::except('page'))->render() !!}
-</div>

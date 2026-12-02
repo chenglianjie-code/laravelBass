@@ -66,3 +66,4 @@ Route::resource('categories', CategoriesController::class, ['only' => ['show']])
 
 
 Route::post('replies', [RepliesController::class, 'store'])->name('replies.store')->middleware('auth');
+Route::delete('replies/{reply}', [RepliesController::class, 'destroy'])->name('replies.destroy')->middleware('auth');

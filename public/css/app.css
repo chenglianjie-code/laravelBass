@@ -135,6 +135,14 @@ a:hover {
   background: #f0f8f5;
 }
 
+.nav-avatar-wrap {
+  position: relative;
+  display: inline-flex;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+}
+
 .nav-avatar {
   display: inline-flex;
   width: 32px;
@@ -151,10 +159,12 @@ a:hover {
 }
 
 .nav-avatar-image {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 32px;
   height: 32px;
-  flex: 0 0 auto;
+  flex: 0 0 32px;
   border: 2px solid #e2eeea;
   border-radius: 50%;
   object-fit: cover;

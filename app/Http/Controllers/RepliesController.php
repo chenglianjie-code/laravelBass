@@ -33,4 +33,30 @@ class RepliesController extends Controller
             ->with('message', '回复发表成功！')
             ->withFragment('reply' . $reply->id);
     }
+
+    public function destroy(Reply $reply)
+    {
+        $this->authorize('destroy', $reply);
+
+        $topic = DB::transaction(function () use ($reply) {
+            $topic = Topic::query()
+                ->whereKey($reply->topic_id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $reply->delete();
+
+            $topic->reply_count = $topic->replies()->count();
+            $topic->last_reply_user_id = $topic->replies()
+                ->latest('id')
+                ->value('user_id') ?? 0;
+            $topic->save();
+
+            return $topic;
+        });
+
+        return redirect()
+            ->route('topics.show', $topic)
+            ->with('message', '回复已删除。');
+    }
 }

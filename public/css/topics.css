@@ -234,6 +234,25 @@
   text-decoration: none;
 }
 
+.topic-reply-delete-form {
+  margin-left: auto;
+}
+
+.topic-reply-delete-form button {
+  padding: 2px 0;
+  border: 0;
+  color: #a84949;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.topic-reply-delete-form button:hover {
+  color: #913737;
+  text-decoration: underline;
+}
+
 .topic-reply-content {
   margin-top: 8px;
   color: #46574e;

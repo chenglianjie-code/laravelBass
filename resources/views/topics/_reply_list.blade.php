@@ -7,10 +7,9 @@
   @forelse ($replies as $reply)
     <article class="topic-reply-item" id="reply{{ $reply->id }}">
       <a class="topic-reply-avatar" href="{{ route('users.show', $reply->user_id) }}" aria-label="查看 {{ $reply->user->name }} 的主页">
+        <span aria-hidden="true">{{ mb_substr($reply->user->name, 0, 1) }}</span>
         @if ($reply->user->avatar_url)
-          <img src="{{ $reply->user->avatar_url }}" alt="">
-        @else
-          <span aria-hidden="true">{{ mb_substr($reply->user->name, 0, 1) }}</span>
+          <img src="{{ $reply->user->avatar_url }}" alt="" onerror="this.remove()">
         @endif
       </a>
 
@@ -20,6 +19,18 @@
           <time datetime="{{ $reply->created_at->toIso8601String() }}" title="{{ $reply->created_at }}">
             {{ $reply->created_at->diffForHumans() }}
           </time>
+          @can('destroy', $reply)
+            <form
+              class="topic-reply-delete-form"
+              action="{{ route('replies.destroy', $reply) }}"
+              method="POST"
+              onsubmit="return confirm('确定删除这条回复吗？');"
+            >
+              @csrf
+              @method('DELETE')
+              <button type="submit" aria-label="删除这条回复">删除</button>
+            </form>
+          @endcan
         </div>
         <div class="topic-reply-content">{!! nl2br(e($reply->content)) !!}</div>
       </div>
