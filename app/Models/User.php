@@ -37,7 +37,7 @@ class User extends Authenticatable implements MustVerifyEmail
 
         return asset(ltrim($avatar, '/'));
     }
-
+     protected $appends = ['avatar_url'];
     /**
      * The attributes that are mass assignable.
      *
@@ -48,7 +48,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'email',
         'password',
         'introduction',
-        'avatar'
+        'avatar',
+        'role'
     ];
 
     /**
