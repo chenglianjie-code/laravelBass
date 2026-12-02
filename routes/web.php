@@ -63,3 +63,5 @@ Route::resource('topics', TopicsController::class, ['only' => ['index', 'show', 
 
 Route::resource('categories', CategoriesController::class, ['only' => ['show']]);
 
+
+Route::resource('replies', 'RepliesController', ['only' => ['index', 'show', 'create', 'store', 'update', 'edit', 'destroy']]);
