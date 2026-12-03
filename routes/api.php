@@ -30,17 +30,16 @@ Route::middleware('auth:sanctum')->post('/logout', [AuthController::class, 'logo
 
 // 用户列表路由
 Route::middleware('auth:sanctum')->prefix('admin')->group(function () {
-    Route::get('/users', [UserController::class, 'index']);
-    Route::post('/users', [UserController::class, 'store']);
-    Route::put('/users/{user}', [UserController::class, 'update']);
-    Route::delete('/users/{user}', [UserController::class, 'destroy']);
-    Route::post('/users/batch-delete', [UserController::class, 'batchDestroy']);
-    Route::post('/users/batch-delete', [UserController::class, 'batchDestroy']);
+    Route::get('/users', [UserController::class, 'index'])->middleware('can:users.view'); // 用户列表
+    Route::post('/users', [UserController::class, 'store'])->middleware('can:users.create'); // 创建
+    Route::put('/users/{user}', [UserController::class, 'update'])->middleware('can:users.edit'); // 编辑
+    Route::delete('/users/{user}', [UserController::class, 'destroy'])->middleware('can:users.delete'); // 删除
+    Route::post('/users/batch-delete', [UserController::class, 'batchDestroy'])->middleware('can:roles.batchDelect'); // 批量删除
     // 角色权限
-    Route::post('/roles', [RoleController::class, 'store']);
-    Route::get('/roles', [RoleController::class, 'index']);
-    Route::get('/permissions/tree', [RoleController::class, 'permissionTree']);
-    Route::put('/roles/{role}', [RoleController::class, 'update']);
-    Route::delete('/roles/{role}', [RoleController::class, 'destroy']);
-    Route::post('/roles/batch-permissions', [RoleController::class, 'batchPermissions']);
+    Route::post('/roles', [RoleController::class, 'store']); // 新增权限
+    Route::get('/roles', [RoleController::class, 'index']); // 查看老板
+    Route::get('/permissions/tree', [RoleController::class, 'permissionTree']); // 权限树
+    Route::put('/roles/{role}', [RoleController::class, 'update']); // 编辑
+    Route::delete('/roles/{role}', [RoleController::class, 'destroy'])->middleware('can:roles.delete'); // 删除
+    Route::post('/roles/batch-permissions', [RoleController::class, 'batchPermissions'])->middleware('can:roles.batchPermissions'); // 批量授权
 });

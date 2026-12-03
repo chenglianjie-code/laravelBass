@@ -37,7 +37,19 @@ return [
                     ['name' => 'users.create', 'label' => '创建用户'],
                     ['name' => 'users.edit',   'label' => '编辑用户'],
                     ['name' => 'users.delete', 'label' => '删除用户'],
-                    ['name' => 'roles.manage', 'label' => '角色与授权管理'],
+                    ['name' => 'roles.batchDelect', 'label' => '批量删除角色'],
+                ],
+            ],
+            [
+                'key' => 'role',
+                'label' => '角色',
+                'permissions' => [
+                    ['name' => 'role.view',   'label' => '查看角色'],
+                    ['name' => 'role.create',   'label' => '新增角色'],
+                    ['name' => 'role.edit',   'label' => '编辑角色'],
+                    ['name' => 'role.delete', 'label' => '删除权限'],
+                    ['name' => 'role.batchRole', 'label' => '批量授权'],
+
                 ],
             ],
         ],
