@@ -2,16 +2,20 @@
 
 namespace App\Models;
 
-use Illuminate\Contracts\Auth\MustVerifyEmail;  // 接口
-use Illuminate\Auth\MustVerifyEmail as MustVerifyEmailTrait; // Trait
+use Illuminate\Auth\MustVerifyEmail as MustVerifyEmailTrait;  // 接口
+use Illuminate\Contracts\Auth\MustVerifyEmail; // Trait
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
-    use HasApiTokens, HasFactory, Notifiable,MustVerifyEmailTrait;
+    use HasApiTokens, HasFactory, HasRoles,MustVerifyEmailTrait,Notifiable;
+
+    // 关键：与 Sanctum 联用时固定守卫为 web，避免 GuardDoesNotMatch
+    protected $guard_name = 'web';
 
     /**
      * 获取可在当前站点访问的头像 URL。
@@ -21,7 +25,7 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         $avatar = $this->attributes['avatar'] ?? null;
 
-        if (!$avatar) {
+        if (! $avatar) {
             return null;
         }
 
@@ -37,7 +41,9 @@ class User extends Authenticatable implements MustVerifyEmail
 
         return asset(ltrim($avatar, '/'));
     }
-     protected $appends = ['avatar_url'];
+
+    protected $appends = ['avatar_url'];
+
     /**
      * The attributes that are mass assignable.
      *
@@ -49,7 +55,7 @@ class User extends Authenticatable implements MustVerifyEmail
         'password',
         'introduction',
         'avatar',
-        'role'
+        'role',
     ];
 
     /**
@@ -71,11 +77,13 @@ class User extends Authenticatable implements MustVerifyEmail
         'email_verified_at' => 'datetime',
     ];
 
-    public function topics(){
+    public function topics()
+    {
         return $this->hasMany(Topic::class);
     }
 
-    public function replies(){
+    public function replies()
+    {
         return $this->hasMany(Reply::class);
     }
 }
